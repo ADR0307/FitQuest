@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQuest - Google Login Test</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<h1>FitQuest - Google Authentication Test</h1>
+
+<div id="google-button"></div>
+
+<p id="result">Waiting for Google authentication...</p>
+
+<script>
+    window.onload = function () {
+        google.accounts.id.initialize({
+            client_id: "225774228893-qdcq7ofk8bg393vp7n7dn8piq0oet133.apps.googleusercontent.com",
+            callback: handleGoogleLogin
+        });
+
+        google.accounts.id.renderButton(
+            document.getElementById("google-button"),
+            {
+                theme: "outline",
+                size: "large",
+                text: "signin_with"
+            }
+        );
+    };
+
+    async function handleGoogleLogin(response) {
+        const result = document.getElementById("result");
+
+        result.textContent = "Verifying Google account...";
+
+        try {
+            const apiResponse = await fetch("/api/v1/auth/google", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    idToken: response.credential
+                })
+            });
+
+            const data = await apiResponse.json();
+
+            if (!apiResponse.ok) {
+                result.textContent =
+                    "Authentication failed: " + data.message;
+                return;
+            }
+
+            result.textContent =
+                "Google authentication successful! " +
+                "User ID: " + data.userId +
+                " | Email: " + data.email;
+
+        } catch (error) {
+            result.textContent =
+                "Request failed. Check the auth-service.";
+        }
+    }
+</script>
+
+</body>
+</html>
