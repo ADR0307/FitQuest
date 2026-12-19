@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import {useRouter, Link, router} from 'expo-router';
+import { useRouter, Link } from 'expo-router';
 import { authService } from '@src/features/auth/auth.service';
 import { tokenStorage } from '@src/features/auth/token-storage';
 import { ApiError } from '@src/services/api-client';
@@ -16,7 +16,6 @@ import {
     TextInput,
     View,
 } from 'react-native';
-import {isLoading} from "expo-font";
 
 const COLORS = {
     background: '#101827',
@@ -30,6 +29,8 @@ const COLORS = {
 };
 
 export default function LoginScreen() {
+    const router = useRouter();
+    const [isLoading, setIsLoading] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [passwordVisible, setPasswordVisible] = useState(false);
@@ -491,7 +492,4 @@ const styles = StyleSheet.create({
         marginTop: 35,
     },
 });
-function setIsLoading(arg0: boolean) {
-    throw new Error("Function not implemented.");
-}
 
