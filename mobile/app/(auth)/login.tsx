@@ -4,6 +4,7 @@ import { useRouter, Link } from 'expo-router';
 import { authService } from '@src/features/auth/auth.service';
 import { tokenStorage } from '@src/features/auth/token-storage';
 import { ApiError } from '@src/services/api-client';
+import { userService } from '@src/features/user/user.service';
 
 import {
     Alert,
@@ -64,7 +65,22 @@ export default function LoginScreen() {
                 response.refreshToken,
             );
 
-            router.replace('/(tabs)');
+            try {
+                await userService.getProfile();
+                
+                router.replace('/(tabs)');
+            } catch (profileError) {
+                if (
+                    profileError instanceof ApiError &&
+                    profileError.status === 404
+                ) {
+
+                    router.replace('/(auth)/onboarding');
+                    return;
+                }
+
+                throw profileError;
+            }
         } catch (error) {
             const message =
                 error instanceof ApiError

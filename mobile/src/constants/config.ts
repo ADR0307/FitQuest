@@ -1,6 +1,8 @@
-
 export const API_BASE_URL =
     process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8082';
+
+export const USER_API_BASE_URL =
+    process.env.EXPO_PUBLIC_USER_API_URL ?? 'http://localhost:8083';
 
 export const API_ENDPOINTS = {
     auth: {
@@ -14,5 +16,8 @@ export const API_ENDPOINTS = {
         resendVerification: '/api/v1/auth/resend-verification',
         forgotPassword: '/api/v1/auth/forgot-password',
         resetPassword: '/api/v1/auth/reset-password',
+    },
+    user: {
+        profile: '/api/v1/users/me/profile',
     },
 } as const;
